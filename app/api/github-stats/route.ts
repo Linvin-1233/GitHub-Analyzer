@@ -203,6 +203,9 @@ export async function GET(request: NextRequest) {
             status: 200,
             headers: {
                 "Cache-Control": "public, max-age=600",
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "GET, OPTIONS",
+                "Access-Control-Allow-Headers": "Content-Type, Authorization",
             },
         });
     } catch (e: unknown) {
