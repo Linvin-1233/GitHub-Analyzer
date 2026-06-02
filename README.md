@@ -1,4 +1,4 @@
-# 🚀 GitHub Advanced Language Analyzer
+# 🚀 GitHub Analyzer
 
 > 一个基于 Next.js + TypeScript 构建的**生产级 GitHub 技术栈画像分析工具**。  
 > 区别于市面上盲目累加代码量的统计工具，内置**智能交集过滤算法**，真实还原开发者的核心技术栈。
@@ -8,7 +8,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript)](https://www.typescriptlang.org)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
-**[🌐 Live Demo](https://github-analyzer-six-theta.vercel.app/)** · **[📖 API 文档](#-api-文档)** · **[🛠️ 部署指南](#-部署指南)**
+**[🌐 Live Demo](https://github-analyzer.linvin.net/)** · **[📖 API 文档](#-api-文档)** · **[🛠️ 部署指南](#-部署指南)**
 
 ---
 
@@ -251,24 +251,11 @@ if (isContributed) {
     repoSet.add(repo.nameWithOwner);
     for (const edge of repo.languages.edges) {
         const lang = edge.node.name;
-        if (!languageStats[lang]) continue;  // ⚠️ 关键：只计算已有的语言
+        if (!languageStats[lang]) continue;  // 只计算已有的语言
         languageStats[lang] += edge.size;
     }
 }
 ```
-
-**效果对比**：
-```
-❌ 传统方案：
-   开发者 A 改了 react 项目的一行 Shell 脚本
-   → Shell 被错误地纳入统计 (虽然占比极低)
-
-✅ 我们的方案：
-   开发者 A 改了 react 项目的一行 Shell 脚本
-   → Shell 只在 A 自有项目中已出现时才计入
-   → 真实反映核心技术栈
-```
-
 ### 前端响应式设计 (`app/components/GitHubStatsViewer.tsx`)
 
 ```tsx
@@ -291,9 +278,8 @@ const color = githubColors[lang]?.color || '#8b5cf6';
 1. **Fork 本仓库** 到你的 GitHub 账号
 2. 访问 [vercel.com](https://vercel.com/new) → 选择该 Fork 仓库
 3. 在 **Environment Variables** 中添加：
-   ```
+   ```env
    GITHUB_TOKEN = ghp_xxx...
-   NEXT_PUBLIC_APP_URL = https://your-project.vercel.app
    ```
 4. 点击 **Deploy** → 1-2 分钟后自动上线！
 
@@ -444,9 +430,7 @@ const timeoutId = setTimeout(() => controller.abort(), 15000);  // 毫秒
 
 ### 改进方向
 - [ ] 支持更多数据维度（如按时间范围统计）
-- [ ] 前端暗黑主题支持
 - [ ] 国际化多语言
-- [ ] 性能优化（如缓存层优化）
 - [ ] 单元测试覆盖
 
 **提交 PR 时，请**：
