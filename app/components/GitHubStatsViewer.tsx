@@ -54,7 +54,7 @@ export default function GitHubStatsViewer() {
         } finally {
             setLoading(false);
         }
-    }, [username, cooldown, loading]); // 只有这里列出的变量变了，fetchStats 才会更新
+    }, [username, cooldown, loading]);
 
     useEffect(() => {
         if (cooldown > 0) {
@@ -100,14 +100,11 @@ export default function GitHubStatsViewer() {
     const host = typeof window !== 'undefined' ? window.location.origin : '';
     const queryBase = username.trim() ? `?username=${encodeURIComponent(username.trim())}` : '';
     const apiEndpointUrl = `${host}/api/github-stats${queryBase}`;
-    // 嵌入代码自动带上 embed=true
     const embedUrl = `${host}${queryBase}${queryBase ? '&' : '?'}embed=true`;
     const embedCode = `<iframe src="${embedUrl}" width="100%" height="520" frameborder="0"></iframe>`;
 
     return (
         <div className={`max-w-4xl mx-auto px-5 font-sans text-gray-800 ${isEmbed ? 'my-2' : 'my-10'}`}>
-
-            {/* 头部控制区：嵌入模式下隐藏 */}
             {!isEmbed && (
                 <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 transition-shadow hover:shadow-md mb-8">
                     <h2 className="mb-2 text-2xl font-bold text-gray-900">🔍 GitHub 编程语言使用量百分比查询</h2>
@@ -128,14 +125,13 @@ export default function GitHubStatsViewer() {
                             className={`px-6 py-3 rounded-xl text-sm font-semibold text-white transition-all duration-200 
                                 ${cooldown > 0 ? 'bg-gray-400 cursor-not-allowed' : loading ? 'bg-blue-600 opacity-80 cursor-wait' : 'bg-blue-600 hover:bg-blue-700 active:scale-95'}`}
                         >
-                            {loading ? '分析中...' : cooldown > 0 ? `冷却 (${cooldown}s)` : '分析画布'}
+                            {loading ? '分析中...' : cooldown > 0 ? `冷却 (${cooldown}s)` : '分析'}
                         </button>
                     </div>
                     {error && <p className="mt-3 text-sm text-red-500 font-medium">⚠️ {error}</p>}
                 </div>
             )}
 
-            {/* 数据可视化面板 */}
             {data && (
                 <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 ease-out">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
@@ -178,7 +174,6 @@ export default function GitHubStatsViewer() {
                         </div>
                     </div>
 
-                    {/*分发中心：嵌入模式下隐藏 */}
                     {!isEmbed && (
                         <div className="mt-8 bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-inner">
                             <h3 className="mb-5 text-base font-bold text-slate-800">🛠️ api与外部嵌入</h3>
