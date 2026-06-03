@@ -56,6 +56,11 @@ export default function GitHubStatsViewer() {
         }
     }, [username, cooldown, loading]);
 
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        fetchStats();
+    };
+
     useEffect(() => {
         if (cooldown > 0) {
             const timer = setTimeout(() => {
@@ -110,24 +115,26 @@ export default function GitHubStatsViewer() {
                     <h2 className="mb-2 text-2xl font-bold text-gray-900">🔍 GitHub 编程语言使用量百分比查询</h2>
                     <p className="mb-6 text-sm text-gray-500">查询自己哪个语言用的最多吧！不支持fork仓库+纯二进制文件仓库</p>
 
-                    <div className="flex flex-col sm:flex-row gap-3">
+                    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
                         <input
                             type="text"
                             placeholder="输入 GitHub 用户名"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
                             disabled={loading}
+                            aria-label="GitHub 用户名"
+                            required
                             className="flex-1 px-4 py-3 rounded-xl border border-gray-200 text-sm outline-none transition-all focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 disabled:bg-gray-50"
                         />
                         <button
-                            onClick={() => fetchStats()}
+                            type="submit"
                             disabled={loading || cooldown > 0}
                             className={`px-6 py-3 rounded-xl text-sm font-semibold text-white transition-all duration-200 
                                 ${cooldown > 0 ? 'bg-gray-400 cursor-not-allowed' : loading ? 'bg-blue-600 opacity-80 cursor-wait' : 'bg-blue-600 hover:bg-blue-700 active:scale-95'}`}
                         >
                             {loading ? '分析中...' : cooldown > 0 ? `冷却 (${cooldown}s)` : '分析'}
                         </button>
-                    </div>
+                    </form>
                     {error && <p className="mt-3 text-sm text-red-500 font-medium">⚠️ {error}</p>}
                 </div>
             )}
